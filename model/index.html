@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model · When will RSA be factored? · Event Neutral</title>
+<link rel="stylesheet" href="https://eventneutral.com/kit/v1/kit.css?v=3">
+<script src="https://eventneutral.com/kit/v1/theme.js"></script>
+<style>
+  #curve { max-width: 760px; margin: 14px 0 4px; }
+  #paths { max-width: 760px; margin: 10px 0 4px; }
+  .legend { font-size: 14.5px; color: var(--ink-soft); margin: 4px 0 0; }
+  table.t { border-collapse: collapse; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+  table.t th { text-align: left; font-size: 14.5px; color: var(--ink-faint); font-weight: 400; padding: 0 14px 6px 0; border-bottom: 1px solid var(--line); }
+  table.t td { padding: 6px 14px 6px 0; vertical-align: top; }
+  table.t td.n, table.t th.n { text-align: right; }
+  table.cats { max-width: 980px; }
+  table.cats tr.cat td { border-top: 1px solid var(--line); }
+  .tree, .tree ul { list-style: none; margin: 0; padding-left: 0; }
+  .tree ul { padding-left: 22px; border-left: 1px solid var(--line); margin-left: 6px; }
+  .tree li { padding: 3px 0 3px 12px; position: relative; }
+  .tree ul > li::before { content: ""; position: absolute; left: -1px; top: 15px; width: 10px; border-top: 1px solid var(--line); }
+  .tree .how { color: var(--ink-faint); font-size: 14.5px; margin-left: 6px; }
+  .inputs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 40px 0 6px; }
+  .inputs-head h2 { margin: 0; }
+  .group { border-top: 1px solid var(--line); padding: 18px 0 6px; }
+  .group > .note { font-size: 15.5px; color: var(--ink-soft); margin: 2px 0 10px; }
+  .field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 260px) 110px; column-gap: 20px; align-items: center; padding: 10px 0 12px; }
+  .field .name { line-height: 1.3; font-weight: 600; }
+  .group h4.cat { margin: 14px 0 0; font-size: 14.5px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
+  .field .en-num input { width: 68px; }
+  .end { margin-top: 44px; }
+  .end dl { margin: 0 0 16px 20px; }
+  .end dt { font-weight: 600; margin-top: 12px; }
+  .end dd { margin: 2px 0 0; color: var(--ink-soft); max-width: 66ch; }
+  .end ul, .end ol { margin-left: 20px; }
+  .end blockquote { margin: 6px 0 10px; padding-left: 14px; border-left: 2px solid var(--line); color: var(--ink-soft); max-width: 64ch; }
+  @media (max-width: 640px) {
+    .field { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; }
+    .field .name { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap wide bar-inner">
+    <a class="brand" href="https://eventneutral.com/">Event&nbsp;Neutral</a>
+    <nav class="nav">
+      <a href="https://eventneutral.com/">Home</a>
+      <a href="https://eventneutral.com/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap wide">
+    <div class="kicker">Started 2026-12-04</div>
+    <h1>When will RSA be factored?</h1>
+    <nav class="wiki"><a href="../">Question</a> <a href="./" aria-current="page">Model</a></nav>
+    <p class="src"><a href="https://github.com/jmfinnegan12/rsa-factoring-model">GitHub</a> · <a href="https://github.com/jmfinnegan12/rsa-factoring-model/issues/new">suggest a change</a> · <a href="https://github.com/jmfinnegan12/rsa-factoring-model/blob/main/CONTRIBUTING.md">how to contribute</a></p>
+
+    <h2>How the model works</h2>
+    <p class="measure">For RSA to be factored, the result needs to be published, and for that it needs to be broken. It can be broken three ways: quantum, a new classical method, or brute force. Quantum needs a machine meeting the requirements, pointed at the problem, with the algorithm actually working. RSA-1024 and RSA-2048 each get their own curve, the chance the factors are published by the end of each year.</p>
+    <ul class="tree">
+      <li><strong>Factors published by the date</strong><span class="how">broken, and published</span>
+        <ul>
+          <li><strong>Quantum</strong><span class="how">all must hold</span>
+            <ul><li>A machine meets the spec</li><li>It is pointed at the challenge number</li><li>The algorithm works</li><li>The result is published</li></ul></li>
+          <li><strong>New classical method</strong><span class="how">a math breakthrough</span></li>
+          <li><strong>Brute force</strong><span class="how">the known method, more compute</span>
+            <ul><li>Someone with the capacity dedicates it · and reports the factors</li></ul></li>
+        </ul></li>
+    </ul>
+    <table class="t cats">
+      <thead><tr><th>Path</th><th>The spec or cost today</th><th>RSA-1024</th><th>RSA-2048</th></tr></thead>
+      <tbody>
+        <tr class="cat"><td><strong>Quantum</strong></td><td>~740 logical qubits and 1.1 billion operations for RSA-1024; ~1,400 and 6.5 billion for RSA-2048; 0.1% physical error<sup class="fn"><a href="#s1">1</a></sup></td><td>base case 2029</td><td>base case 2033</td></tr>
+        <tr class="cat"><td><strong>Brute force</strong></td><td>About $30M for RSA-1024;<sup class="fn"><a href="#s4">4</a></sup> RSA-2048 is about a billion times harder<sup class="fn"><a href="#s5">5</a></sup></td><td>60% by end of 2027</td><td>0.1%</td></tr>
+        <tr class="cat"><td><strong>New method</strong></td><td>No large jump in factoring since 1993<sup class="fn"><a href="#s6">6</a></sup></td><td>1%</td><td>1%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Chance the factors are published, by end of year</h2>
+    <div class="en-chart" id="curve"></div>
+    <p class="legend">Dots: years that close a Kalshi market (each market's date is Jan 1 of the next year).</p>
+    <p class="legend" id="legend" hidden>Dashed lines: the 2026-12-04 values.</p>
+    <table class="t" id="bytable">
+      <thead><tr><th>Year</th><th class="n">RSA-1024</th><th class="n">RSA-2048</th></tr></thead>
+      <tbody></tbody>
+    </table>
+
+    <h2>Where it comes from</h2>
+    <div class="en-seg" id="pick" role="radiogroup" aria-label="Size"></div>
+    <div class="en-chart" id="paths"></div>
+
+    <div class="inputs-head">
+      <h2>Inputs</h2>
+      <button class="en-btn" id="reset" type="button">Reset</button>
+    </div>
+    <div id="inputs"></div>
+
+    <div class="end">
+      <details class="en-q">
+        <summary>How I built it</summary>
+        <ol>
+          <li>Background research: classical factoring records and cost, the quantum path, AI cryptanalysis news, classical algorithm breakthroughs, and disclosure.</li>
+          <li>What needs to be true for RSA to be factored: published, which needs broken, by quantum, a new classical method, or brute force. RSA-1024 and RSA-2048 separately.</li>
+          <li>Base rates: vendor roadmap track records, the trend in quantum resource estimates, classical breakthroughs, RSA-1024 compute cost, and disclosure.</li>
+          <li>For quantum, nail down the spec, then a probability-versus-time curve for reaching it given what we know today.</li>
+          <li>For RSA-1024 brute force, the cost curve over time and the strategic incentives to do it and report it.</li>
+        </ol>
+      </details>
+      <details class="en-q">
+        <summary>Why these numbers</summary>
+        <dl>
+          <dt>Quantum: RSA-1024 base case 2029, RSA-2048 2033</dt>
+          <dd>IonQ's roadmap is the only one that meets the full spec on paper: 8,000 logical qubits at an error rate below one in a trillion in 2029.<sup class="fn"><a href="#s7">7</a></sup> No dated logical-qubit target has been met on time, and IonQ hit its 2025 number without the error correction it had promised.<sup class="fn"><a href="#s8">8</a></sup></dd>
+          <dd><blockquote>Given this, it seems like the IonQ track record and forecasts are probably overly optimistic.</blockquote><blockquote>I think there's more upside for AI accelerated advances to cause these to happen sooner. I think that weighs more than unknown, unforeseen complexity extending the timelines further.</blockquote></dd>
+          <dd>RSA-2048 uses the RSA-1024 curve stretched in time so its base case lands in 2033.</dd>
+          <dt>Brute force, RSA-1024: 5% by end of 2026, 60% by 2027, 80% by 2028, 90% by 2029</dt>
+          <dd>About $30M today at rental GPU prices, falling to $13–19M by 2028 if GPU price-performance keeps improving.<sup class="fn"><a href="#s4">4</a></sup> Both 2026 records came from AI-lab staff showcasing coding agents.<sup class="fn"><a href="#s2">2</a>,<a href="#s4">4</a></sup><blockquote>For 1024 to dedicate to it, budget seems minuscule. The incentives seem like they're there. I think it's just a matter of whether they would choose to do it.</blockquote></dd>
+          <dt>Brute force, RSA-2048: 0.1%</dt>
+          <dd><blockquote>Brute force would require a computational power breakthrough, which I believe is a tail event.</blockquote></dd>
+          <dt>New classical method: 1%</dt>
+          <dd><blockquote>A new method would require a math breakthrough, which I think is a tail event. Call it 1% to start, revise based on problem structure.</blockquote></dd>
+          <dt>Published, given a quantum machine: 100%</dt>
+          <dd>A placeholder; not yet set.</dd>
+        </dl>
+      </details>
+      <details class="en-q">
+        <summary>Weak points</summary>
+        <ul>
+          <li>The quantum spec rests on one preprint not yet peer reviewed.<sup class="fn"><a href="#s1">1</a></sup></li>
+          <li>Publishing after a quantum machine exists is set to 100%, a placeholder.</li>
+          <li>The three paths are treated as independent.</li>
+          <li>The new-method chance is flat across years.</li>
+          <li>What the AI-lab discoveries behind the Dec 2, 2026 government statement are is unknown.<sup class="fn"><a href="#s9">9</a></sup></li>
+        </ul>
+      </details>
+      <details class="en-q">
+        <summary>What would change the forecast</summary>
+        <ul>
+          <li>Whether IonQ shows 12 logical qubits by the end of 2026, as its roadmap promises.<sup class="fn"><a href="#s7">7</a></sup></li>
+          <li>A new quantum resource estimate for RSA, up or down.</li>
+          <li>Any announced RSA-1024 attempt, or a new factoring record.</li>
+          <li>Details of the discoveries behind the Dec 2, 2026 statement.<sup class="fn"><a href="#s9">9</a></sup></li>
+          <li>IBM, Quantinuum or Google meeting or missing a logical-qubit milestone.</li>
+        </ul>
+      </details>
+      <details class="en-q">
+        <summary>Update log</summary>
+        <ul>
+          <li>2026-12-04 · Model set: quantum RSA-1024 1% by end of 2027, 20% 2028, 60% 2029, 80% 2030, 90% 2031; RSA-2048 base case 2033; brute force RSA-1024 5% 2026, 60% 2027, 80% 2028, 90% 2029; brute force RSA-2048 0.1%; new method 1%; published given quantum 100% (placeholder).</li>
+        </ul>
+      </details>
+      <details class="en-q">
+        <summary>Something missing? Suggest an improvement</summary>
+        <p class="measure"><a href="https://github.com/jmfinnegan12/rsa-factoring-model/issues/new">Suggest a change</a> on GitHub, or copy the <a href="https://github.com/jmfinnegan12/rsa-factoring-model">repository</a> and send your version (<a href="https://github.com/jmfinnegan12/rsa-factoring-model/blob/main/CONTRIBUTING.md">how to contribute</a>).</p>
+      </details>
+    </div>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li id="s1"><a href="https://arxiv.org/abs/2505.15917">Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits, arXiv 2505.15917, 2025-05 (Table 5).</a></li>
+      <li id="s2"><a href="https://saweis.net/posts/rsa-896.html">Weis. RSA-896 factored, 2026-09-19.</a></li>
+      <li id="s3"><a href="https://algassert.com/post/2500">Gidney. On quantum factoring records, 2025-08-30.</a></li>
+      <li id="s4"><a href="https://cognition.com/blog/factoring-rsa-260">Cognition. Factoring RSA-260, 2026-09-09</a>; <a href="https://epoch.ai/data-insights/chip-performance-per-dollar">Epoch AI, chip performance per dollar, 2026-08-13.</a></li>
+      <li id="s5"><a href="https://csrc.nist.gov/csrc/media/Presentations/2024/crclub-2024-03-20/images-media/crypto-club-20240320-Emmanuel-Thome--IF-DLog-NFS.pdf">Thomé. Integer factorization and discrete logarithm with NFS, NIST Crypto Club, 2024-03-20.</a></li>
+      <li id="s6"><a href="https://en.wikipedia.org/wiki/General_number_field_sieve">General number field sieve (1993), the fastest known classical method.</a></li>
+      <li id="s7"><a href="https://ionq.com/roadmap">IonQ. Roadmap</a>; <a href="https://ionq.com/blog/ionqs-accelerated-roadmap-turning-quantum-ambition-into-reality">IonQ's accelerated roadmap, 2025-06-13.</a></li>
+      <li id="s8"><a href="https://ionq.com/blog/ionq-hits-aq-64-milestone-ahead-of-schedule-and-sets-its-sights-even-higher">IonQ. #AQ 64 milestone, 2025-10-13</a>; <a href="https://www.ibm.com/roadmaps/quantum/2026">IBM quantum roadmap, 2026.</a></li>
+      <li id="s9"><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">ONCD, NSA and CISA. Joint statement on recent advances in cryptographic and cybersecurity capabilities, 2026-12-02.</a></li>
+    </ol>
+
+    <p class="muted" style="margin-top:28px">Last updated 2026-12-04</p>
+    <p class="muted">Nothing here is financial advice or a recommendation to trade.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap wide foot-inner"><a href="mailto:info@eventneutral.com">Contact</a></div>
+</footer>
+
+<script src="https://eventneutral.com/kit/v1/vendor/d3.v7.min.js"></script>
+<script src="https://eventneutral.com/kit/v1/kit.js?v=2"></script>
+<script src="model.js?v=1"></script>
+<script src="page.js?v=1"></script>
+</body>
+</html>

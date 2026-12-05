@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When will RSA be factored? · Event Neutral</title>
+<link rel="stylesheet" href="https://eventneutral.com/kit/v1/kit.css?v=3">
+<script src="https://eventneutral.com/kit/v1/theme.js"></script>
+<style>
+  table.t { border-collapse: collapse; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+  table.t th { text-align: left; font-size: 14.5px; color: var(--ink-faint); font-weight: 400; padding: 0 14px 6px 0; border-bottom: 1px solid var(--line); }
+  table.t td { padding: 6px 14px 6px 0; vertical-align: top; }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="https://eventneutral.com/">Event&nbsp;Neutral</a>
+    <nav class="nav">
+      <a href="https://eventneutral.com/">Home</a>
+      <a href="https://eventneutral.com/about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="kicker">Started 2026-12-04</div>
+    <h1>When will RSA be factored?</h1>
+    <nav class="wiki"><a href="" aria-current="page">Question</a> <a href="model/">Model</a></nav>
+    <p class="src"><a href="https://github.com/jmfinnegan12/rsa-factoring-model">GitHub</a> · <a href="https://github.com/jmfinnegan12/rsa-factoring-model/issues/new">suggest a change</a> · <a href="https://github.com/jmfinnegan12/rsa-factoring-model/blob/main/CONTRIBUTING.md">how to contribute</a></p>
+
+    <h2><a class="t" href="rules/">The question</a></h2>
+    <p class="measure">Kalshi runs markets on when the RSA-2048 and RSA-1024 challenge numbers, published by RSA Laboratories in 1991, will be factored. Each resolves Yes if independently verifiable prime factors are first publicly released before its date, by any method. <a href="rules/">Rules →</a></p>
+
+    <h2>Current situation</h2>
+    <ul>
+      <li>The largest RSA challenge number factored is RSA-896, in September 2026, on up to 2,048 GPUs over about 10 days.<sup class="fn"><a href="#s1">1</a></sup> It and RSA-260 weeks earlier used the standard method, the number field sieve, on GPUs.<sup class="fn"><a href="#s2">2</a></sup></li>
+      <li>RSA-1024 by the same method would cost about $30M at rental prices.<sup class="fn"><a href="#s2">2</a></sup> No attempt has been announced.</li>
+      <li>The largest number honestly factored by a quantum computer is 15.<sup class="fn"><a href="#s3">3</a></sup> The best estimate for RSA-2048 needs about 1,400 error-corrected (logical) qubits and 6.5 billion operations; RSA-1024 about 740 and 1.1 billion.<sup class="fn"><a href="#s4">4</a></sup> Demonstrations reach a few dozen to 70 logical qubits.<sup class="fn"><a href="#s5">5</a></sup></li>
+      <li>IonQ's roadmap promises 1,600 logical qubits in 2028 and an error rate below one in a trillion in 2029; IBM's, 200 logical qubits in 2029.<sup class="fn"><a href="#s6">6</a>,<a href="#s7">7</a></sup></li>
+      <li>On Dec 2, 2026, US agencies said AI labs had disclosed discoveries affecting "some cryptographic systems," not an immediate and widespread threat. No algorithm was named.<sup class="fn"><a href="#s8">8</a></sup></li>
+    </ul>
+
+    <h2>Framework</h2>
+    <ul>
+      <li><strong>Published, then broken.</strong> A market resolves on published factors, so whoever breaks it must also release them.</li>
+      <li><strong>Three ways to break it.</strong> A quantum machine meeting the spec, a new classical method, or brute force with the known method. Brute force is within reach for RSA-1024 and not for RSA-2048.</li>
+    </ul>
+
+    <h2>Dates ahead</h2>
+    <table class="t">
+      <tbody>
+        <tr><td>End of 2026</td><td>IonQ roadmap: 12 logical qubits<sup class="fn"><a href="#s6">6</a></sup></td></tr>
+        <tr><td>Jan 1, 2027</td><td>First Kalshi date, both sizes</td></tr>
+        <tr><td>2027</td><td>IonQ roadmap: 800 logical qubits<sup class="fn"><a href="#s6">6</a></sup></td></tr>
+        <tr><td>Jan 1, 2028</td><td>Kalshi date, both sizes</td></tr>
+        <tr><td>2029</td><td>IonQ roadmap: 8,000 logical qubits; IBM Starling: 200<sup class="fn"><a href="#s6">6</a>,<a href="#s7">7</a></sup></td></tr>
+        <tr><td>Jan 1, 2029, 2030, 2032</td><td>Kalshi dates, RSA-1024</td></tr>
+        <tr><td>Jan 1, 2030, 2032, 2035</td><td>Kalshi dates, RSA-2048</td></tr>
+      </tbody>
+    </table>
+
+    <p><a href="model/">Model and forecast →</a></p>
+
+    <h2 id="sources">Sources</h2>
+    <ol class="sources">
+      <li id="s1"><a href="https://saweis.net/posts/rsa-896.html">Weis. RSA-896 factored, 2026-09-19.</a></li>
+      <li id="s2"><a href="https://cognition.com/blog/factoring-rsa-260">Cognition. Factoring RSA-260, 2026-09-09.</a></li>
+      <li id="s3"><a href="https://algassert.com/post/2500">Gidney. On quantum factoring records, 2025-08-30.</a></li>
+      <li id="s4"><a href="https://arxiv.org/abs/2505.15917">Gidney. How to factor 2048 bit RSA integers with less than a million noisy qubits, arXiv 2505.15917, 2025-05.</a></li>
+      <li id="s5"><a href="https://newsroom.ibm.com/2026-07-30-ibm-and-the-university-of-chicago-demonstrate-quantum-advantage,-establishing-trusted-quantum-computation-on-logical-circuits">IBM and the University of Chicago, logical-circuit demonstration, 2026-07-30.</a></li>
+      <li id="s6"><a href="https://ionq.com/roadmap">IonQ. Roadmap.</a></li>
+      <li id="s7"><a href="https://www.ibm.com/roadmaps/quantum/2026">IBM. Quantum roadmap, 2026.</a></li>
+      <li id="s8"><a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">ONCD, NSA and CISA. Joint statement, 2026-12-02.</a></li>
+    </ol>
+
+    <p class="muted" style="margin-top:28px">Last updated 2026-12-04</p>
+    <p class="muted">Nothing here is financial advice or a recommendation to trade.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-inner"><a href="mailto:info@eventneutral.com">Contact</a></div>
+</footer>
+
+</body>
+</html>

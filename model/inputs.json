@@ -1,0 +1,13 @@
+{
+  "_about": "The forecast's inputs. The Model page (model/model.js) reads this file; edit here only. Probabilities are 0-1, each the chance by the end of the year named (cumulative). A value holds for every later year.",
+  "as_of": "2026-12-04",
+  "start_year": 2026,
+  "end_year": 2040,
+  "quantum_1024": { "2027": 0.01, "2028": 0.20, "2029": 0.60, "2030": 0.80, "2031": 0.90 },
+  "base_1024": 2029,
+  "base_2048": 2033,
+  "published_given_quantum": { "1024": 1.0, "2048": 1.0 },
+  "brute_force_1024": { "2026": 0.05, "2027": 0.60, "2028": 0.80, "2029": 0.90 },
+  "brute_force_2048": 0.001,
+  "new_method": 0.01
+}
