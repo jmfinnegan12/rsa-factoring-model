@@ -32,7 +32,7 @@ fetch('inputs.json', { cache: 'no-cache' }).then((r) => r.json()).then((cfg) => 
   el('h4', 'cat', sec, 'RSA-1024');
   Object.keys(prm.quantum_1024).forEach((y) => pctField(sec, `By end of ${y}`, () => prm.quantum_1024[y], (v) => { prm.quantum_1024[y] = v; }, 100));
   el('h4', 'cat', sec, 'RSA-2048');
-  yearField(sec, `Base case year (RSA-1024's is ${prm.base_1024}); the RSA-1024 curve is stretched to match`, () => prm.base_2048, (v) => { prm.base_2048 = v; });
+  yearField(sec, `Base case year (RSA-1024: ${prm.base_1024}); the RSA-1024 curve, stretched`, () => prm.base_2048, (v) => { prm.base_2048 = v; });
   el('h4', 'cat', sec, 'Published, given the machine exists');
   pctField(sec, 'RSA-1024', () => prm.published_given_quantum['1024'], (v) => { prm.published_given_quantum['1024'] = v; }, 100);
   pctField(sec, 'RSA-2048', () => prm.published_given_quantum['2048'], (v) => { prm.published_given_quantum['2048'] = v; }, 100);
@@ -107,7 +107,7 @@ fetch('inputs.json', { cache: 'no-cache' }).then((r) => r.json()).then((cfg) => 
   const pc = EN.chart.frame(document.getElementById('paths'), (w) => (w < 560 ? 260 : 300), ({ svg, width, height }) => {
     svg.selectAll('*').remove();
     const R = M.run(prm);
-    const m = { l: 44, r: 100, t: 20, b: 30 };
+    const m = { l: 44, r: 124, t: 20, b: 30 };
     const x = d3.scaleLinear([M.YEARS[0], M.YEARS[M.YEARS.length - 1]], [m.l, width - m.r]);
     const y = d3.scaleLinear([0, 1], [height - m.b, m.t]);
     axes(svg, x, y, width, height, m, M.YEARS.filter((yr) => yr % (width < 560 ? 4 : 2) === 0));
@@ -118,8 +118,11 @@ fetch('inputs.json', { cache: 'no-cache' }).then((r) => r.json()).then((cfg) => 
       const line = d3.line().x((d) => x(d.year)).y((d) => y(d.paths[sel][p.k]));
       const path = svg.append('path').datum(R.rows).attr('d', line).attr('fill', 'none').attr('stroke', 'var(--accent)').attr('stroke-width', 2.2);
       if (p.dash) path.attr('stroke-dasharray', p.dash);
-      let ly = y(v) + 5; if (ly < prevY + 17) ly = prevY + 17; prevY = ly;
-      svg.append('text').attr('x', x(M.YEARS[M.YEARS.length - 1]) + 8).attr('y', ly).attr('font-size', 15).attr('fill', 'var(--ink)').text(p.name);
+      let ly = y(v) + 5; if (ly < prevY + 18) ly = prevY + 18; prevY = ly;
+      const lx = x(M.YEARS[M.YEARS.length - 1]) + 8;
+      const key = svg.append('line').attr('x1', lx).attr('x2', lx + 18).attr('y1', ly - 5).attr('y2', ly - 5).attr('stroke', 'var(--accent)').attr('stroke-width', 2.2);
+      if (p.dash) key.attr('stroke-dasharray', p.dash);
+      svg.append('text').attr('x', lx + 24).attr('y', ly).attr('font-size', 15).attr('fill', 'var(--ink)').text(p.name);
     });
   });
 
