@@ -102,14 +102,13 @@
 
     <div class="end">
       <details class="en-q">
-        <summary>How I built it</summary>
-        <ol>
-          <li>Background research: classical factoring records and cost, the quantum path, AI cryptanalysis news, classical algorithm breakthroughs, and disclosure.</li>
-          <li>What needs to be true for RSA to be factored: published, which needs broken, by quantum, a new classical method, or brute force. RSA-1024 and RSA-2048 separately.</li>
-          <li>Base rates: vendor roadmap track records, the trend in quantum resource estimates, classical breakthroughs, RSA-1024 compute cost, and disclosure.</li>
-          <li>For quantum, nail down the spec, then a probability-versus-time curve for reaching it given what we know today.</li>
-          <li>For RSA-1024 brute force, the cost curve over time and the strategic incentives to do it and report it.</li>
-        </ol>
+        <summary>My reasoning</summary>
+        <blockquote>What needs to be true for RSA to be factored? The result needs to be published. What needs to be true for that to happen? Needs to be broken. How can it be broken? It can be broken via quantum or via classical. How can it be broken via quantum? It can be broken via a machine meeting the requirements, being pointed at the problem, and the algorithm actually working. How can it be broken via classical? Brute force or a new method.</blockquote>
+        <blockquote>If we look at 2048 and 1024 each separately, each of them has 3 possible paths for being broken: quantum, a new classical method, or brute force. In order of likelihood for 2048, quantum is the most likely. A new method would require a math breakthrough, which I think is a tail event. Call it 1% to start, revise based on problem structure. Brute force would require a computational power breakthrough, which I believe is a tail event. Call it 0.1% to start.</blockquote>
+        <blockquote>Most likely path is quantum, which requires the physical machine, the hardware. And the hardware needs to meet a spec. So we need to nail down this spec. What exactly is the spec? And what does a probability versus time estimate for reaching that spec look like given what we know today? And then given we reach that spec, what is the probability versus time that we would get the result published? And what could impact that curve? Spec requirements might change. Today's hardware spec probably represents a cap or a max, and that could potentially be lower. And there are also timeline change factors. AI could serve as an accelerant to shorten the timelines. Could also have unknown or unforeseen complexity to lengthen the timelines.</blockquote>
+        <blockquote>Separately, 1024, in order of likelihood, the 3 possible ways it can be broken. Most likely is brute force. Next likely is quantum. Next likely is a new method. Quantum, we look at the same probability curve, but obviously the hardware spec is different for 1024 than it is for 2048. And then brute force, someone with the capacity dedicates the capacity to it. Right now, the estimate is it would cost $30 million. I want to evaluate the strategic incentives to come up with an idea of the probability that someone does it and reports it. My gut feeling on this is that it's high, but it's not 100%.</blockquote>
+        <blockquote>Given this, it seems like the IonQ track record and forecasts are probably overly optimistic. So I'm putting my base case for 1024 at 2029 and base case for 2048 at 2033. I think there's more upside for AI accelerated advances to cause these to happen sooner. I think that weighs more than unknown, unforeseen complexity extending the timelines further.</blockquote>
+        <blockquote>For 1024 to dedicate to it, budget seems minuscule. The incentives seem like they're there. I think it's just a matter of whether they would choose to do it. So my feeling is just like really roughly like 5% this year, 60% next year, 80% the following year, 90+% the year after that.</blockquote>
       </details>
       <details class="en-q">
         <summary>Why these numbers</summary>
